@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccanalyzer"
+version = "0.1.0"
+description = "Analyze how developers work with Claude Code: rebuild session transcripts and score prompting quality with an LLM."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ccanalyzer contributors" }]
+keywords = ["claude", "claude-code", "llm", "developer-productivity", "prompt-analysis"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+]
+dependencies = ["anthropic>=0.40.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/your-org/ccanalyzer"
+Issues = "https://github.com/your-org/ccanalyzer/issues"
+
+[project.scripts]
+ccanalyzer = "ccanalyzer.cli:main"
+
+[tool.setuptools]
+packages = ["ccanalyzer"]
+
+[tool.setuptools.package-data]
+ccanalyzer = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
